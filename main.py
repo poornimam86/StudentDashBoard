@@ -470,7 +470,7 @@ def student_study_hours_line_chart():
     plt.show()
 
 # CO4 - Student Study Hours Bar Chart
-def student_study_hours_bar_chart():
+"""def student_study_hours_bar_chart():
     # Read student records from JSON
     df = pd.read_json("students.json")
     # Select required columns
@@ -489,7 +489,7 @@ def student_study_hours_bar_chart():
     plt.ylabel("Total Study Hours")
     plt.grid(axis="y")
     plt.tight_layout()
-    plt.show()
+    plt.show()"""
 # Data Visualization submenu - CO4 will be implemented step by step
 """def data_visualization_menu():
 
@@ -505,6 +505,37 @@ def student_study_hours_bar_chart():
         else:
             print("Invalid choice! Please select 1.")"""
 
+# CO4 - Student Study Hours Bar Chart
+def student_study_hours_bar_chart():
+
+    # Read JSON file
+    df = pd.read_json("students.json")
+    # Select required columns
+    df = df[["name", "total_hours"]]
+    # Remove missing values
+    df = df.dropna(subset=["name", "total_hours"])
+    # Create bar chart
+    ax = df.plot(x="name",
+                 y="total_hours",
+                 kind="bar",
+                 color="skyblue",
+                 edgecolor="black",
+                 legend=False)
+
+    plt.title("Student Study Hours")
+    plt.xlabel("Student Names")
+    plt.ylabel("Total Study Hours")
+    # Display values above bars
+    for bar in ax.patches:
+        height = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width() / 2,
+                height,
+                str(height),
+                ha="center",
+                va="bottom")
+    plt.grid(axis="y")
+    plt.tight_layout()
+    plt.show()
 # Data Visualization submenu - CO4
 def data_visualization_menu():
 
