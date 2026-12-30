@@ -5,6 +5,7 @@ import csv
 import json
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 
 # File names
 JSON_FILE = "students.json"
@@ -536,39 +537,157 @@ def student_study_hours_bar_chart():
     plt.grid(axis="y")
     plt.tight_layout()
     plt.show()
-# Data Visualization submenu - CO4
-def data_visualization_menu():
 
+"""def pie_chart():
+    subjects = ["Python", "Java", "Mathematics", "English"]
+    study_hours = [10, 8, 6, 4]
+    plt.figure(figsize=(7, 7))
+    plt.pie(
+        study_hours,
+        labels=subjects,
+        autopct='%1.1f%%',
+        startangle=90
+    )
+    plt.title("Subject-wise Study Hours Distribution")
+    plt.show()"""
+
+def pie_chart(students):
+    names = []
+    study_hours = []
+    for student in students:
+        if student.total_hours is not None and student.total_hours > 0:
+            names.append(student.name)
+            study_hours.append(student.total_hours)
+    if len(study_hours) == 0:
+        print("No study hour data available!")
+        return
+    plt.figure(figsize=(7, 7))
+    plt.pie(
+        study_hours,
+        labels=names,
+        autopct='%1.1f%%',
+        startangle=90
+    )
+    plt.title("Student-wise Study Hours Distribution")
+    plt.show()
+
+def student_study_hours_histogram(students):
+    study_hours = []
+    for student in students:
+        if student.total_hours is not None:
+            study_hours.append(student.total_hours)
+    if len(study_hours) == 0:
+        print("No study hour data available!")
+        return
+    plt.figure(figsize=(8, 5))
+    plt.hist(study_hours, bins=5, edgecolor='black')
+    plt.title("Student Study Hours Distribution")
+    plt.xlabel("Study Hours")
+    plt.ylabel("Number of Students")
+
+    plt.grid(axis='y')
+
+    plt.show()
+
+def student_study_hours_scatter_plot(students):
+    total_hours = []
+    average_hours = []
+    for student in students:
+        if student.total_hours is not None and student.average_hours is not None:
+            total_hours.append(student.total_hours)
+            average_hours.append(student.average_hours)
+    if len(total_hours) == 0:
+        print("No study hour data available!")
+        return
+    plt.figure(figsize=(8, 5))
+    plt.scatter(total_hours, average_hours)
+    plt.title("Total Study Hours vs Average Study Hours")
+    plt.xlabel("Total Study Hours")
+    plt.ylabel("Average Study Hours")
+    plt.grid(True)
+    plt.show()
+
+
+def student_study_hours_box_plot(students):
+    study_hours = []
+    for student in students:
+        if student.total_hours is not None:
+            study_hours.append(student.total_hours)
+    if len(study_hours) == 0:
+        print("No study hour data available!")
+        return
+    plt.figure(figsize=(7, 5))
+    plt.boxplot(study_hours)
+    plt.title("Student Study Hours Distribution")
+    plt.ylabel("Total Study Hours")
+    plt.xlabel("Students")
+    plt.grid(axis='y')
+    plt.show()
+
+def student_study_hours_seaborn(students):
+    names = []
+    study_hours = []
+    for student in students:
+        if student.total_hours is not None:
+            names.append(student.name)
+            study_hours.append(student.total_hours)
+    if len(study_hours) == 0:
+        print("No study hour data available!")
+        return
+    plt.figure(figsize=(8, 5))
+    sns.barplot(
+        x=names,
+        y=study_hours,
+        palette="viridis",
+        hue=names,
+        legend=False
+    )
+    plt.title("Student Study Hours - Seaborn")
+    plt.xlabel("Student Names")
+    plt.ylabel("Total Study Hours")
+    sns.despine()
+    plt.show()
+
+# Data Visualization submenu - CO4
+def data_visualization_menu(students):
     while True:
         print("\n--- DATA VISUALIZATION ---")
         print("1. Student Study Hours - Line Chart")
         print("2. Student Study Hours - Bar Chart")
-        print("3. Back to Main Menu")
-
+        print("3. Student Study Hours - Pie Chart")
+        print("4. Student Study Hours - Histogram Chart")
+        print("5. Student Study Hours - Scatter Chart")
+        print("6. Student Study Hours - Box Chart")
+        print("7. Student Study Hours - Seaborn - Bar Plot")
+        print("8. Back to Main Menu")
         choice = input("\nEnter your choice: ").strip()
-
         if choice == "1":
             student_study_hours_line_chart()
-        if choice == "2":
+        elif choice == "2":
             student_study_hours_bar_chart()
         elif choice == "3":
+            pie_chart(students)
+        elif choice == "4":
+            student_study_hours_histogram(students)
+        elif choice == "5":
+            student_study_hours_scatter_plot(students)
+        elif choice == "6":
+            student_study_hours_box_plot(students)
+        elif choice == "7":
+            student_study_hours_seaborn(students)
+        elif choice == "8":
             break
-
         else:
-            print("Invalid choice! Please select 1,2 or 3.")
-
+            print("Invalid choice! Please select 1 to 8.")
 
 # Class Summary and Reports submenu
 def class_reports_menu(students):
-
     while True:
         print("\n--- CLASS SUMMARY AND REPORTS ---")
         print("1. Display Class Summary")
         print("2. Display Students with Good Study Schedule")
         print("3. Back to Main Menu")
-
         choice = input("\nEnter your choice: ").strip()
-
         if choice == "1":
             class_summary(students)
         elif choice == "2":
@@ -577,7 +696,6 @@ def class_reports_menu(students):
             break
         else:
             print("Invalid choice! Please select 1 to 3.")
-
 
 # Main function
 def main():
@@ -598,6 +716,7 @@ def main():
         print("5. Class Summary and Reports")
         print("6. Exit")
 
+
         choice = input("\nEnter your choice: ").strip()
 
         if choice == "1":
@@ -607,7 +726,7 @@ def main():
         elif choice == "3":
             data_processing_menu()
         elif choice == "4":
-            data_visualization_menu()
+            data_visualization_menu(students)
         elif choice == "5":
             class_reports_menu(students)
         elif choice == "6":
